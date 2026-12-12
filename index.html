@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="linen">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#faf6f0">
+  <title>Happy Birthday, Bhawika | A Sunlit Keepsake</title>
+  <meta name="description" content="An interactive, light-toned birthday keepsake made with love for Bhawika—featuring a wax-sealed letter, candle wishes, sunlit memories, a wish jar, and redeemable date vouchers.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Happy Birthday, Bhawika | A Sunlit Keepsake">
+  <meta property="og:description" content="An interactive birthday keepsake made just for you—unseal your letter, blow out the candles, and claim your birthday date vouchers.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FAF6F0' stroke='%23A63F48' stroke-width='4'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%23A63F48'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <!-- Ambient Confetti & Petal Canvas (decorative) -->
+  <canvas id="celebration-canvas" class="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Central polite live region for screen reader announcements -->
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand-mark">
+        <span class="monogram" aria-hidden="true">B</span>
+        <span class="brand-text">Bhawika’s Day</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#letter-section">Letter</a></li>
+          <li><a href="#cake-section">Make a Wish</a></li>
+          <li><a href="#moments-section">Moments</a></li>
+          <li><a href="#wish-jar-section">Wish Jar</a></li>
+          <li><a href="#vouchers-section">For You</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="music-toggle"
+          class="icon-pill-btn"
+          aria-pressed="false"
+          aria-label="Play gentle birthday music box chime"
+        >
+          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="18" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          <span class="btn-label">Chime</span>
+        </button>
+
+        <button
+          type="button"
+          id="confetti-btn"
+          class="icon-pill-btn accent-soft"
+          aria-label="Shower pastel confetti"
+        >
+          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5.8 11.3 2 22l10.7-3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 3h.01M22 8h.01M15 2h.01M22 20h.01M14 14l4-4M17 5l2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M5.8 11.3a4.9 4.9 0 0 1 6.9 6.9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          <span class="btn-label">Celebrate</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="hero-ambient" aria-hidden="true">
+        <svg class="botanical-sprig sprig-left" viewBox="0 0 200 260">
+          <path d="M30 240 C55 180, 90 120, 145 35" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M62 185 C40 165, 35 140, 58 135 C72 150, 74 170, 62 185Z" fill="currentColor" opacity="0.18"/>
+          <path d="M88 140 C115 130, 132 142, 122 162 C102 160, 92 150, 88 140Z" fill="currentColor" opacity="0.16"/>
+          <path d="M112 96 C90 80, 90 55, 110 52 C122 68, 122 85, 112 96Z" fill="currentColor" opacity="0.2"/>
+          <circle cx="147" cy="33" r="6" fill="currentColor" opacity="0.35"/>
+        </svg>
+        <svg class="botanical-sprig sprig-right" viewBox="0 0 200 260">
+          <path d="M170 240 C145 180, 110 120, 55 35" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M138 185 C160 165, 165 140, 142 135 C128 150, 126 170, 138 185Z" fill="currentColor" opacity="0.18"/>
+          <path d="M112 140 C85 130, 68 142, 78 162 C98 160, 108 150, 112 140Z" fill="currentColor" opacity="0.16"/>
+          <path d="M88 96 C110 80, 110 55, 90 52 C78 68, 78 85, 88 96Z" fill="currentColor" opacity="0.2"/>
+          <circle cx="53" cy="33" r="6" fill="currentColor" opacity="0.35"/>
+        </svg>
+      </div>
+
+      <div class="hero-content">
+        <div class="theme-switcher" role="group" aria-label="Light aesthetic theme">
+          <button type="button" class="theme-chip" data-theme-choice="linen" aria-pressed="true">
+            <span class="swatch swatch-linen" aria-hidden="true"></span>
+            Sunlit Linen
+          </button>
+          <button type="button" class="theme-chip" data-theme-choice="blossom" aria-pressed="false">
+            <span class="swatch swatch-blossom" aria-hidden="true"></span>
+            Blush Blossom
+          </button>
+          <button type="button" class="theme-chip" data-theme-choice="sage" aria-pressed="false">
+            <span class="swatch swatch-sage" aria-hidden="true"></span>
+            Morning Sage
+          </button>
+        </div>
+
+        <p class="eyebrow-pill">
+          <span class="sparkle-dot" aria-hidden="true">✦</span>
+          <span>A Golden Keepsake Edition</span>
+          <span class="sparkle-dot" aria-hidden="true">✦</span>
+        </p>
+
+        <h1 class="hero-title">
+          Happy Birthday, <span class="italic-accent">Bhawika</span>
+        </h1>
+
+        <p id="hero-subtitle" class="hero-subtitle">
+          You make every ordinary day feel effortless and bright. Happy birthday to my favorite person in the world.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#cake-section" class="btn-primary">
+            <span>Blow Out the Candles</span>
+            <svg class="btn-arrow" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#letter-section" class="btn-secondary">
+            Read Your Letter
+          </a>
+          <button type="button" id="open-customize-btn" class="btn-ghost">
+            Personalize
+          </button>
+        </div>
+
+        <dl class="hero-highlights" aria-label="Celebration highlights">
+          <div class="highlight-pill">
+            <dt>Mood</dt>
+            <dd>Sunlit &amp; Warm</dd>
+          </div>
+          <div class="highlight-pill">
+            <dt>Wishes Waiting</dt>
+            <dd><span id="wishes-count-display">5</span> Candles</dd>
+          </div>
+          <div class="highlight-pill">
+            <dt>Date Vouchers</dt>
+            <dd id="vouchers-count-display">0 of 6 Redeemed</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE WAX-SEALED LETTER -->
+    <section id="letter-section" class="section-shell">
+      <div class="section-header">
+        <span class="section-kicker">01 · Keepsake Correspondence</span>
+        <h2>Unseal Your Birthday Letter</h2>
+        <p class="section-lead">Tap the wax seal to open the envelope and unfold a note written just for you.</p>
+      </div>
+
+      <div class="envelope-stage">
+        <div class="envelope-card" id="envelope-card" data-open="false">
+          <div class="envelope-back" aria-hidden="true"></div>
+
+          <article class="letter-paper" id="letter-paper" aria-hidden="true">
+            <div class="letter-paper-header">
+              <span class="letter-date" id="letter-date-text">On Your Birthday</span>
+              <span class="letter-stamp" aria-hidden="true">✦</span>
+            </div>
+            <p class="letter-salutation" id="letter-salutation">My Dearest Bhawika,</p>
+            <p class="letter-body" id="letter-body-text">
+              Every day with you feels like my favorite kind of luck—from your quiet morning smiles to the way you light up every room we walk into. May this year wrap you in everything gentle and joyful, and I cannot wait to celebrate every single moment beside you.
+            </p>
+            <p class="letter-signoff">
+              With all my love,<br>
+              <span class="signature-script" id="letter-signature">Forever Yours</span>
+            </p>
+          </article>
+
+          <div class="envelope-pocket" aria-hidden="true"></div>
+          <div class="envelope-flap" aria-hidden="true"></div>
+
+          <button
+            type="button"
+            id="wax-seal-btn"
+            class="wax-seal-btn"
+            aria-expanded="false"
+            aria-controls="letter-paper"
+          >
+            <span class="wax-seal-disc" aria-hidden="true">
+              <span class="wax-seal-inner">B</span>
+            </span>
+            <span class="wax-seal-label" id="wax-seal-label">Open Seal</span>
+          </button>
+        </div>
+
+        <div class="envelope-controls">
+          <button type="button" id="toggle-letter-btn" class="btn-secondary">
+            Unseal Envelope
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE BIRTHDAY CAKE & CANDLES -->
+    <section id="cake-section" class="section-shell surface-tinted">
+      <div class="section-header">
+        <span class="section-kicker">02 · The Wish Ceremony</span>
+        <h2>Make a Wish &amp; Blow the Candles</h2>
+        <p class="section-lead">Tap each flickering flame—or blow softly using your microphone—to extinguish all five candles.</p>
+      </div>
+
+      <div class="cake-stage">
+        <div class="cake-status-bar">
+          <p id="cake-status-text" class="cake-status-text">
+            5 of 5 candles glowing brightly
+          </p>
+        </div>
+
+        <div class="cake-wrapper">
+          <!-- 5 Interactive Candles -->
+          <div class="candles-row" role="group" aria-label="Birthday cake candles">
+            <button type="button" class="candle-btn" data-candle="1" aria-pressed="false" aria-label="Blow out candle 1: Health and Peace">
+              <span class="candle-flame" aria-hidden="true"></span>
+              <span class="candle-smoke" aria-hidden="true"></span>
+              <span class="candle-wick" aria-hidden="true"></span>
+              <span class="candle-stick candle-rose" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="candle-btn" data-candle="2" aria-pressed="false" aria-label="Blow out candle 2: Joy and Laughter">
+              <span class="candle-flame" aria-hidden="true"></span>
+              <span class="candle-smoke" aria-hidden="true"></span>
+              <span class="candle-wick" aria-hidden="true"></span>
+              <span class="candle-stick candle-gold" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="candle-btn" data-candle="3" aria-pressed="false" aria-label="Blow out candle 3: Bold Dreams">
+              <span class="candle-flame" aria-hidden="true"></span>
+              <span class="candle-smoke" aria-hidden="true"></span>
+              <span class="candle-wick" aria-hidden="true"></span>
+              <span class="candle-stick candle-sage" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="candle-btn" data-candle="4" aria-pressed="false" aria-label="Blow out candle 4: Endless Wonder">
+              <span class="candle-flame" aria-hidden="true"></span>
+              <span class="candle-smoke" aria-hidden="true"></span>
+              <span class="candle-wick" aria-hidden="true"></span>
+              <span class="candle-stick candle-gold" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="candle-btn" data-candle="5" aria-pressed="false" aria-label="Blow out candle 5: Pure Love">
+              <span class="candle-flame" aria-hidden="true"></span>
+              <span class="candle-smoke" aria-hidden="true"></span>
+              <span class="candle-wick" aria-hidden="true"></span>
+              <span class="candle-stick candle-rose" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <!-- Two-Tier Pastel Cake Illustration -->
+          <div class="cake-tiers" aria-hidden="true">
+            <div class="tier-top">
+              <div class="frosting-drips">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="cake-berries">
+                <span class="berry"></span>
+                <span class="berry"></span>
+                <span class="berry"></span>
+              </div>
+            </div>
+            <div class="tier-bottom">
+              <div class="frosting-drips bottom-drips">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span class="cake-plaque">Bhawika</span>
+            </div>
+            <div class="cake-stand">
+              <div class="stand-plate"></div>
+              <div class="stand-pedestal"></div>
+              <div class="stand-base"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cake-actions">
+          <button type="button" id="blow-all-btn" class="btn-primary">
+            Blow Out All Candles
+          </button>
+          <button type="button" id="mic-blow-btn" class="btn-secondary" aria-pressed="false">
+            Use Mic to Blow
+          </button>
+          <button type="button" id="relight-btn" class="btn-ghost" hidden>
+            Relight Candles
+          </button>
+        </div>
+
+        <div id="wish-revealed-card" class="wish-revealed-card" hidden>
+          <span class="wish-badge">Wish Unlocked</span>
+          <h3>Every Candle Extinguished!</h3>
+          <p>
+            Close your eyes for a beat, Bhawika—may every silent wish you just made bloom effortlessly this year.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- POLAROID MOMENTS GALLERY -->
+    <section id="moments-section" class="section-shell">
+      <div class="section-header">
+        <span class="section-kicker">03 · Sunlit Vignettes</span>
+        <h2>Moments &amp; Little Things We Adore</h2>
+        <p class="section-lead">Open any keepsake card to read the story behind it.</p>
+      </div>
+
+      <ul class="polaroid-grid" id="polaroid-grid">
+        <!-- Populated smoothly via HTML structure / JS for clean accessibility and dialog wiring -->
+      </ul>
+    </section>
+
+    <!-- GLOWING WISH JAR -->
+    <section id="wish-jar-section" class="section-shell surface-tinted">
+      <div class="section-header">
+        <span class="section-kicker">04 · Jar of Blessings</span>
+        <h2>Pull a Note From the Wish Jar</h2>
+        <p class="section-lead">Whenever you need a smile, draw a folded paper blessing from the glass jar.</p>
+      </div>
+
+      <div class="jar-layout">
+        <div class="jar-visual-col">
+          <button type="button" id="wish-jar-btn" class="jar-interactive-btn" aria-label="Draw a birthday blessing note from the wish jar">
+            <svg class="wish-jar-svg" viewBox="0 0 240 290" aria-hidden="true">
+              <!-- Cork Lid -->
+              <rect x="74" y="18" width="92" height="24" rx="6" fill="#D5B28C" stroke="#8C6747" stroke-width="2"/>
+              <rect x="64" y="40" width="112" height="14" rx="5" fill="#EDE3D5" stroke="#B6A38E" stroke-width="2"/>
+              <!-- Ribbon Bow -->
+              <path d="M68 58 Q120 70 172 58" fill="none" stroke="#C85A63" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="120" cy="63" r="6" fill="#A63F48"/>
+              <!-- Glass Body -->
+              <path d="M62 56 L40 94 C34 104 34 114 34 126 L34 246 C34 264 48 274 68 274 L172 274 C192 274 206 264 206 246 L206 126 C206 114 206 104 200 94 L178 56 Z" fill="rgba(255, 255, 255, 0.72)" stroke="#CFC2B2" stroke-width="2.5"/>
+              <!-- Glass Highlight -->
+              <path d="M52 106 L52 238" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+              <!-- Folded Paper Stars Inside -->
+              <g class="jar-stars">
+                <rect x="58" y="218" width="34" height="24" rx="4" transform="rotate(-12 75 230)" fill="#FADADD" stroke="#D99B9E" stroke-width="1.4"/>
+                <rect x="102" y="226" width="38" height="24" rx="4" transform="rotate(8 121 238)" fill="#F9E5B4" stroke="#D2B06B" stroke-width="1.4"/>
+                <rect x="144" y="214" width="34" height="26" rx="4" transform="rotate(-18 161 227)" fill="#D9E6DC" stroke="#89AD93" stroke-width="1.4"/>
+                <rect x="74" y="190" width="36" height="22" rx="4" transform="rotate(14 92 201)" fill="#E6DFF2" stroke="#A897C8" stroke-width="1.4"/>
+                <rect x="122" y="188" width="36" height="24" rx="4" transform="rotate(-6 140 200)" fill="#FCE1D2" stroke="#D8A084" stroke-width="1.4"/>
+                <rect x="92" y="160" width="34" height="22" rx="4" transform="rotate(-15 109 171)" fill="#F9E5B4" stroke="#D2B06B" stroke-width="1.4"/>
+                <rect x="138" y="158" width="30" height="22" rx="4" transform="rotate(19 153 169)" fill="#FADADD" stroke="#D99B9E" stroke-width="1.4"/>
+                <circle cx="80" cy="142" r="4" fill="#D4A152" opacity="0.7"/>
+                <circle cx="158" cy="134" r="3.5" fill="#C85A63" opacity="0.6"/>
+                <circle cx="118" cy="126" r="4.5" fill="#6F947E" opacity="0.65"/>
+              </g>
+              <!-- Jar Tag -->
+              <rect x="82" y="102" width="76" height="32" rx="6" fill="#FFFDF9" stroke="#C8B9A6" stroke-width="1.5"/>
+              <text x="120" y="122" text-anchor="middle" font-family="Caveat, cursive" font-size="16" fill="#3A2B26">For Bhawika</text>
+            </svg>
+            <span class="jar-tap-hint">Tap the jar to pull a wish</span>
+          </button>
+        </div>
+
+        <div class="jar-note-col">
+          <div class="drawn-note-card" id="drawn-note-card">
+            <div class="note-meta">
+              <span class="note-tag" id="drawn-note-tag">Blessing #1</span>
+              <span class="note-progress" id="jar-progress-text">1 of 10 discovered</span>
+            </div>
+            <blockquote class="drawn-note-quote" id="drawn-note-text">
+              May your coffee always be warm, your playlists always match the sunset, and your heart always feel right at home.
+            </blockquote>
+          </div>
+
+          <div class="jar-controls">
+            <button type="button" id="draw-wish-btn" class="btn-primary">
+              Draw Another Wish
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROMANTIC DATE NIGHT VOUCHERS & PROMISES -->
+    <section id="vouchers-section" class="section-shell">
+      <div class="section-header">
+        <span class="section-kicker">05 · Just Between Us</span>
+        <h2>Birthday Date Vouchers &amp; Promises</h2>
+        <p class="section-lead">Six little promises made just for you, Bhawika. Tap any ticket to redeem it whenever the mood strikes—or let fate pick tonight’s plan.</p>
+      </div>
+
+      <div class="vouchers-toolbar">
+        <p id="vouchers-progress-text" class="vouchers-progress-pill">0 of 6 vouchers redeemed</p>
+        <div class="vouchers-toolbar-actions">
+          <button type="button" id="pick-date-btn" class="btn-secondary">
+            Pick Tonight’s Plan
+          </button>
+          <button type="button" id="reset-vouchers-btn" class="btn-ghost" hidden>
+            Reset Vouchers
+          </button>
+        </div>
+      </div>
+
+      <div id="date-spotlight" class="date-spotlight" hidden>
+        <span class="wish-badge">Tonight’s Pick</span>
+        <p id="date-spotlight-text" class="date-spotlight-text"></p>
+      </div>
+
+      <ul id="vouchers-grid" class="vouchers-grid" aria-label="Redeemable birthday date vouchers">
+        <!-- Rendered safely via app.js -->
+      </ul>
+
+      <div id="vouchers-finale-card" class="vouchers-finale-card" hidden>
+        <span class="wish-badge">All 6 Promises Claimed</span>
+        <h3>Every Single Date Is Officially Yours</h3>
+        <p>Screenshot your favorites or tell me which one we are starting with first—happy birthday, my love.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-title">Made with all my love for <strong>Bhawika’s Birthday</strong></p>
+      <p class="footer-meta">A sunlit interactive keepsake · Every promise on this page is yours to claim.</p>
+    </div>
+  </footer>
+
+  <!-- NATIVE MODAL DIALOG 1: POLAROID MEMORY VIEWER -->
+  <dialog id="moment-dialog" class="keepsake-dialog" closedby="any" aria-labelledby="moment-dialog-title">
+    <div class="dialog-surface">
+      <div class="dialog-top-bar">
+        <span id="moment-dialog-tag" class="dialog-kicker">Memory</span>
+        <button type="button" id="close-moment-dialog" class="dialog-close-btn" aria-label="Close memory dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="moment-dialog-art" class="dialog-art-frame" aria-hidden="true"></div>
+
+      <h1 id="moment-dialog-title" class="dialog-title">Memory Title</h1>
+      <p id="moment-dialog-story" class="dialog-story"></p>
+
+      <div class="dialog-footer-nav">
+        <button type="button" id="prev-moment-btn" class="btn-secondary">Previous</button>
+        <button type="button" id="next-moment-btn" class="btn-primary">Next Memory</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- NATIVE MODAL DIALOG 2: PERSONALIZE KEEPSAKE -->
+  <dialog id="customize-dialog" class="keepsake-dialog" closedby="any" aria-labelledby="customize-dialog-title">
+    <div class="dialog-surface">
+      <div class="dialog-top-bar">
+        <span class="dialog-kicker">Customize Keepsake</span>
+        <button type="button" id="close-customize-dialog" class="dialog-close-btn" aria-label="Close personalize dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <h1 id="customize-dialog-title" class="dialog-title">Personalize Bhawika’s Page</h1>
+      <p class="dialog-lead">Edit the hero dedication and wax-sealed letter. Changes save in this browser.</p>
+
+      <form id="customize-form" class="customize-form">
+        <div class="form-field">
+          <label for="custom-subtitle">Hero Dedication</label>
+          <textarea id="custom-subtitle" name="subtitle" rows="2" maxlength="180" required></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="custom-letter">Letter Message</label>
+          <textarea id="custom-letter" name="letter" rows="4" maxlength="500" required></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="custom-signature">Letter Signature</label>
+          <input type="text" id="custom-signature" name="signature" maxlength="60" required>
+        </div>
+
+        <div class="dialog-footer-nav">
+          <button type="button" id="reset-customize-btn" class="btn-ghost">Reset Default</button>
+          <div class="dialog-footer-actions">
+            <button type="button" id="copy-share-link-btn" class="btn-secondary">Copy Share Link</button>
+            <button type="submit" class="btn-primary">Save Keepsake</button>
+          </div>
+        </div>
+        <p id="share-link-status" class="share-link-status" role="status"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
