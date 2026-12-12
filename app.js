@@ -6,6 +6,7 @@ const STORAGE_KEYS = {
   theme: 'bhawika_birthday_theme_v1',
   vouchers: 'bhawika_birthday_vouchers_v1',
   keepsake: 'bhawika_birthday_keepsake_v2',
+  unlocked: 'bhawika_birthday_unlocked_v1',
 };
 
 const DEFAULT_KEEPSAKE = {
@@ -1122,3 +1123,126 @@ resetCustomizeBtn.addEventListener('click', () => {
   }
   announce('Restored default birthday keepsake wording.');
 });
+
+/* ==========================================================================
+   10. Passcode Home Gate ("13-12-05")
+   ========================================================================== */
+
+const TARGET_BIRTHDAY_DIGITS = '131205';
+const passcodeGate = document.getElementById('passcode-gate');
+const gateCard = document.getElementById('gate-card');
+const passcodeForm = document.getElementById('passcode-form');
+const passcodeInput = document.getElementById('birthday-passcode');
+const passcodeError = document.getElementById('passcode-error');
+const appShell = document.getElementById('app-shell');
+const heroTitleEl = document.getElementById('hero-title');
+const lockKeepsakeBtn = document.getElementById('lock-keepsake-btn');
+
+function formatBirthdayDigits(rawValue) {
+  const digits = rawValue.replace(/\D/g, '').slice(0, 6);
+  if (digits.length <= 2) return digits;
+  if (digits.length <= 4) return `${digits.slice(0, 2)}-${digits.slice(2)}`;
+  return `${digits.slice(0, 2)}-${digits.slice(2, 4)}-${digits.slice(4)}`;
+}
+
+function revealMainExperience({ celebrate = false, moveFocus = false } = {}) {
+  passcodeGate.hidden = true;
+  passcodeGate.classList.remove('is-unlocking');
+  appShell.hidden = false;
+
+  if (celebrate) {
+    appShell.setAttribute('data-revealed', 'true');
+    launchConfetti(85);
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+      setTimeout(() => playCelestaNote(freq, 0.55), idx * 95);
+    });
+    announce('Passcode accepted! Welcome to your birthday keepsake, Bhawika.');
+  }
+
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  if (moveFocus && heroTitleEl) {
+    heroTitleEl.focus();
+  }
+}
+
+function lockMainExperience() {
+  try {
+    sessionStorage.removeItem(STORAGE_KEYS.unlocked);
+  } catch {
+    // Ignore
+  }
+  appShell.hidden = true;
+  appShell.removeAttribute('data-revealed');
+  passcodeGate.hidden = false;
+  passcodeInput.value = '';
+  passcodeInput.removeAttribute('aria-invalid');
+  passcodeError.textContent = '';
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  passcodeInput.focus();
+  announce('Keepsake locked.');
+}
+
+try {
+  if (sessionStorage.getItem(STORAGE_KEYS.unlocked) === 'true') {
+    revealMainExperience({ celebrate: false, moveFocus: false });
+  }
+} catch {
+  // Ignore
+}
+
+passcodeInput.addEventListener('input', () => {
+  const formatted = formatBirthdayDigits(passcodeInput.value);
+  if (passcodeInput.value !== formatted) {
+    passcodeInput.value = formatted;
+  }
+  if (passcodeInput.getAttribute('aria-invalid') === 'true') {
+    passcodeInput.removeAttribute('aria-invalid');
+    passcodeError.textContent = '';
+  }
+});
+
+passcodeForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const digits = passcodeInput.value.replace(/\D/g, '');
+
+  if (!digits) {
+    passcodeInput.setAttribute('aria-invalid', 'true');
+    passcodeError.textContent = 'Please enter your birthday passcode (DD-MM-YY).';
+    gateCard.classList.remove('is-shaking');
+    void gateCard.offsetWidth;
+    gateCard.classList.add('is-shaking');
+    passcodeInput.focus();
+    return;
+  }
+
+  if (digits !== TARGET_BIRTHDAY_DIGITS) {
+    passcodeInput.setAttribute('aria-invalid', 'true');
+    passcodeError.textContent = 'Not quite — try your special day in DD-MM-YY format.';
+    gateCard.classList.remove('is-shaking');
+    void gateCard.offsetWidth;
+    gateCard.classList.add('is-shaking');
+    passcodeInput.focus();
+    return;
+  }
+
+  passcodeInput.removeAttribute('aria-invalid');
+  passcodeError.textContent = '';
+
+  try {
+    sessionStorage.setItem(STORAGE_KEYS.unlocked, 'true');
+  } catch {
+    // Ignore
+  }
+
+  if (prefersReducedMotion()) {
+    revealMainExperience({ celebrate: true, moveFocus: true });
+    return;
+  }
+
+  passcodeGate.classList.add('is-unlocking');
+  setTimeout(() => {
+    revealMainExperience({ celebrate: true, moveFocus: true });
+  }, 320);
+});
+
+lockKeepsakeBtn.addEventListener('click', lockMainExperience);

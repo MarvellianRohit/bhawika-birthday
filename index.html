@@ -24,6 +24,56 @@
   <!-- Central polite live region for screen reader announcements -->
   <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 
+  <!-- PASSCODE HOME PAGE / ENTRY GATE -->
+  <section id="passcode-gate" class="passcode-gate" aria-labelledby="gate-title">
+    <div class="gate-card" id="gate-card">
+      <div class="gate-seal" aria-hidden="true">
+        <span class="gate-seal-ring">B</span>
+      </div>
+      <p class="eyebrow-pill">
+        <span class="sparkle-dot" aria-hidden="true">✦</span>
+        <span>Private Keepsake</span>
+        <span class="sparkle-dot" aria-hidden="true">✦</span>
+      </p>
+      <h1 id="gate-title" class="gate-title">
+        For <span class="italic-accent">Bhawika</span> Only
+      </h1>
+      <p class="gate-subtitle">
+        Enter your birthday passcode to unseal your sunlit birthday surprise.
+      </p>
+
+      <form id="passcode-form" class="passcode-form" novalidate>
+        <div class="form-field gate-field">
+          <label for="birthday-passcode">
+            Birthday Passcode <span class="gate-format">(DD-MM-YY)</span>
+          </label>
+          <input
+            type="text"
+            id="birthday-passcode"
+            name="passcode"
+            class="passcode-input"
+            inputmode="numeric"
+            autocomplete="off"
+            maxlength="8"
+            placeholder="DD-MM-YY"
+            aria-describedby="passcode-hint passcode-error"
+            required
+          >
+          <span id="passcode-hint" class="field-hint">Type your birth date with dashes (DD-MM-YY).</span>
+          <span id="passcode-error" class="field-error" role="status"></span>
+        </div>
+
+        <button type="submit" class="btn-primary full-width-btn">
+          <span>Unlock Your Surprise</span>
+          <svg class="btn-arrow" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell" hidden>
   <header class="site-header">
     <div class="header-inner">
       <a href="#hero" class="brand-mark">
@@ -116,7 +166,7 @@
           <span class="sparkle-dot" aria-hidden="true">✦</span>
         </p>
 
-        <h1 class="hero-title">
+        <h1 class="hero-title" id="hero-title" tabindex="-1">
           Happy Birthday, <span class="italic-accent">Bhawika</span>
         </h1>
 
@@ -423,8 +473,12 @@
     <div class="footer-inner">
       <p class="footer-title">Made with all my love for <strong>Bhawika’s Birthday</strong></p>
       <p class="footer-meta">A sunlit interactive keepsake · Every promise on this page is yours to claim.</p>
+      <button type="button" id="lock-keepsake-btn" class="btn-ghost footer-lock-btn">
+        Lock Keepsake
+      </button>
     </div>
   </footer>
+  </div>
 
   <!-- NATIVE MODAL DIALOG 1: POLAROID MEMORY VIEWER -->
   <dialog id="moment-dialog" class="keepsake-dialog" closedby="any" aria-labelledby="moment-dialog-title">

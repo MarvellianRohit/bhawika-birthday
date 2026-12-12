@@ -1822,6 +1822,161 @@ dialog.keepsake-dialog[open]:where(:not([data-closing])) {
   color: var(--ink-muted);
 }
 
+.footer-lock-btn {
+  margin-block-start: 0.75rem;
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   Passcode Entry Home Gate
+   ========================================================================== */
+
+.passcode-gate {
+  position: relative;
+  z-index: 5;
+  min-block-size: 100dvb;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.gate-card {
+  inline-size: 100%;
+  max-inline-size: 29rem;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.85rem, 5vw, 2.75rem);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.passcode-gate.is-unlocking .gate-card {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .passcode-gate.is-unlocking .gate-card {
+    transform: scale(1.03) translateY(-10px);
+  }
+
+  .gate-card.is-shaking {
+    animation: gate-shake 0.38s ease;
+  }
+}
+
+@keyframes gate-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  45% { transform: translateX(7px); }
+  70% { transform: translateX(-5px); }
+  85% { transform: translateX(4px); }
+}
+
+.gate-seal {
+  display: grid;
+  place-items: center;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d76b74 0%, #a63f48 65%, #7e2830 100%);
+  border: 3px solid #c35861;
+  box-shadow:
+    0 12px 24px -8px rgba(126, 40, 48, 0.42),
+    inset 0 2px 5px rgba(255, 226, 228, 0.45);
+}
+
+.gate-seal-ring {
+  display: grid;
+  place-items: center;
+  inline-size: 3.1rem;
+  block-size: 3.1rem;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 232, 234, 0.55);
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #fff6f6;
+}
+
+.gate-title {
+  font-size: clamp(2.15rem, 1.8rem + 1.8vw, 2.9rem);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.gate-subtitle {
+  margin: 0;
+  max-inline-size: 34ch;
+  color: var(--ink-secondary);
+  font-size: 0.98rem;
+  text-wrap: pretty;
+}
+
+.passcode-form {
+  inline-size: 100%;
+  margin-block-start: 0.5rem;
+}
+
+.gate-field {
+  align-items: center;
+  text-align: center;
+}
+
+.gate-format {
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.passcode-input {
+  text-align: center;
+  letter-spacing: 0.18em;
+  font-size: max(1.2rem, 1.2em) !important;
+  font-weight: 600;
+}
+
+.form-field [aria-invalid="true"] {
+  border-color: #b42318;
+}
+
+.field-hint {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.field-error {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #b42318;
+  min-block-size: 1.2em;
+}
+
+.app-shell {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-shell[data-revealed="true"] {
+    animation: app-reveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes app-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* ==========================================================================
    Forced Colors Mode & Responsive Adjustments
    ========================================================================== */
@@ -1833,6 +1988,7 @@ dialog.keepsake-dialog[open]:where(:not([data-closing])) {
   .drawn-note-card,
   .voucher-card,
   .date-spotlight,
+  .gate-card,
   .dialog-surface,
   .polaroid-card-btn {
     border: 1px solid CanvasText;
